@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos Destacados</title>
+    <style>
+        /* Opcional: Estilos para el body si este HTML se ve solo,
+           pero H5P lo incrustará, así que los estilos inline del div principal
+           son los más relevantes */
+        body {
+            margin: 0;
+            background-color: #f0f2f5; /* Un color de fondo suave para simular el entorno */
+        }
+        /* Estilos base para el contenedor principal, los demás son inline */
+        .course-section-container {
+            width: 100%;
+            background: #ffffff;
+            padding: 18px 12px;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        .filter-button {
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: normal; /* Normal por defecto */
+            transition: background 0.2s ease, color 0.2s ease, font-weight 0.2s ease;
+        }
+        .filter-button.active {
+            background: #e9fff0;
+            color: #006b3a;
+            font-weight: bold;
+        }
+        .course-card {
+            flex: 1 1 260px;
+            min-width: 220px;
+            max-width: 300px;
+            background: #fff;
+            border: 1px solid #e9e9e9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            transition: all 0.22s ease;
+            text-align: left;
+        }
+        /* Media queries para responsividad de tarjetas si el flexbox no es suficiente */
+        @media (max-width: 768px) {
+            .course-card {
+                max-width: 100%; /* Las tarjetas ocupan todo el ancho en móviles */
+                flex-basis: 100%;
+            }
+        }
+        /* Esconder/mostrar las tarjetas con JS */
+        .course-card.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="course-section-container">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <!-- Título -->
+    <h2 style="font-size: 22px; margin: 0 0 14px 0; color: #111; font-weight: bold;">Cursos destacados</h2>
+    <!-- Filtros -->
+    <div id="filters" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
+      <button class="filter-button active" data-filter="all" type="button">Todos</button>
+      <button class="filter-button" data-filter="tecnologia" type="button">Tecnología</button>
+      <button class="filter-button" data-filter="negocios" type="button">Negocios</button>
+      <button class="filter-button" data-filter="creatividad" type="button">Creatividad</button>
+      <button class="filter-button" data-filter="bienestar" type="button">Bienestar</button>
+      <button style="background: #fff; color: #333; border: 1px solid #e0e0e0; padding: 8px 12px; border-radius: 6px; display: flex; align-items: center; gap: 8px; cursor: pointer;" type="button">
+        <input style="width: 16px; height: 16px; margin: 0; vertical-align: middle;" type="checkbox">
+        <span style="font-size: 13px;">Con certificado</span>
+      </button>
+    </div>
+    <!-- Grid de tarjetas -->
+    <div id="course-grid" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+
+      <!-- Cursos de Tecnología -->
+      <div class="course-card category-tecnologia">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=60&auto=format&fit=crop" alt="Programación">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Tecnología</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Introducción a la Programación con Python</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">8 semanas · Online</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card category-tecnologia">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1542831371-d3876e473e16?w=800&q=60&auto=format&fit=crop" alt="Desarrollo Web">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Tecnología</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Desarrollo Web Front-End Moderno</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">10 semanas · Online</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cursos de Negocios -->
+      <div class="course-card category-negocios">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1554774853-d6e2b3f9b2a8?w=800&amp;q=60&amp;auto=format&amp;fit=crop" alt="Gestión">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Negocios</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Gestión de Proyectos Ágiles</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">6 semanas · Mixto</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card category-negocios">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&amp;q=60&amp;auto=format&amp;fit=crop" alt="Finanzas">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Negocios</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Finanzas Personales para el Éxito</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">Próxima cohorte: 15/08</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card category-negocios">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=60&auto=format&fit=crop" alt="Emprendimiento">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Negocios</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Estrategias de Emprendimiento Digital</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">5 semanas · Online</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cursos de Creatividad -->
+      <div class="course-card category-creatividad">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1506086679523-1e2d4b9f2f9f?w=800&amp;q=60&amp;auto=format&amp;fit=crop" alt="Diseño">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Creatividad</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Diseño Gráfico con Herramientas Digitales</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">8 semanas · Online</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card category-creatividad">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1471115853179-fd1b0cd4638a?w=800&q=60&auto=format&fit=crop" alt="Escritura">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Creatividad</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Escritura Creativa y Narrativa</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">7 semanas · Online</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cursos de Bienestar -->
+      <div class="course-card category-bienestar">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1544367332-90226b86561f?w=800&q=60&auto=format&fit=crop" alt="Yoga">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Bienestar</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Fundamentos del Yoga y Meditación</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">4 semanas · Online</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card category-bienestar">
+        <img style="width: 100%; height: 150px; object-fit: cover; display: block;" src="https://images.unsplash.com/photo-1571020704044-cf66a987d9ac?w=800&q=60&auto=format&fit=crop" alt="Nutrición">
+        <div style="padding: 14px;">
+          <div style="font-size: 12px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Bienestar</div>
+          <div style="font-size: 16px; font-weight: bold; color: #111; margin-bottom: 8px; line-height: 1.2;">Hábitos Saludables para una Vida Plena</div>
+          <div style="font-size: 13px; color: #666; margin-bottom: 12px;">6 semanas · Mixto</div>
+          <div style="display: flex; gap: 10px;">
+            <a style="flex: 1; display: inline-block; text-align: center; background: #00b96b; color: #fff; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Inscribirme</a>
+            <a style="flex: 1; display: inline-block; text-align: center; background: #f3f3f3; color: #222; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-weight: bold;" href="#">Ver curso</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- Botón ver todos -->
+    <div style="text-align: right; margin-top: 18px;">
+      <a style="display: inline-block; padding: 10px 14px; background: #f7f7f7; color: #222; border-radius: 10px; text-decoration: none; font-weight: bold; border: 1px solid #e9e9e9;" href="#">Ver todos los cursos</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const filterButtons = document.querySelectorAll('#filters .filter-button');
+    const courseCards = document.querySelectorAll('#course-grid .course-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Eliminar clase 'active' de todos los botones
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            // Añadir clase 'active' al botón clickeado
+            this.classList.add('active');
+
+            const filter = this.dataset.filter; // Obtener el valor del atributo data-filter
+
+            courseCards.forEach(card => {
+                if (filter === 'all' || card.classList.contains('category-' + filter)) {
+                    card.classList.remove('hidden'); // Mostrar tarjeta
+                } else {
+                    card.classList.add('hidden'); // Ocultar tarjeta
+                }
+            });
+        });
+    });
+});
+</script>
+</body>
+</html>
